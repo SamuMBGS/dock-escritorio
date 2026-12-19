@@ -96,7 +96,7 @@ Function .onInit
   StrCpy $Cielo 1
   StrCpy $Clima 1
   StrCpy $Arranque 1
-  StrCpy $Musica 0
+  StrCpy $Musica 1
   StrCpy $Nombres 1
   StrCpy $Tamano "Normal"
   StrCpy $cJuegos 1
@@ -513,7 +513,7 @@ Function PagDetalles
   ${NSD_CreateCheckbox} 0 40u 100% 12u "Abrir el dock al encender el PC"
   Pop $T2
   ${NSD_SetState} $T2 $Arranque
-  ${NSD_CreateCheckbox} 0 56u 100% 12u "Mostrar el reproductor de música (solo funciona con la app Spotifast)"
+  ${NSD_CreateCheckbox} 0 56u 100% 12u "Mostrar el reproductor de música (Spotify, Spotifast, VLC y otros reproductores)"
   Pop $T3
   ${NSD_SetState} $T3 $Musica
   nsDialogs::Show

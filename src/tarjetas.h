@@ -26,8 +26,8 @@ static RectF zona(Tarjeta& t, int id) { for (auto& z : t.z) if (z.id == id) retu
 static Suena mus; static Bitmap *arte = nullptr, *disco = nullptr; static int nArte = -1, colorDisco = ROJO; static int colorEf() { return est.t[T_DISCO] ? colorDisco : est.color; } static float ex = 0, gol = 0, golLento = 0, giro = 0; static float barr[17];
 static const int PM = 232;      // lo que se estira la barra
 static double posMus() { double p = (double)mus.pos; if (mus.va && mus.at > 0) p += (double)(reloj() - mus.at); return std::max(0., std::min((double)mus.dura, p)); }
-static bool hayReproductor() { return est.t[T_MUSICA] && (mus.viva || mus.va); }      // mientras Spotifast este abierto, aunque sea en la bandeja
-static std::wstring tituloMus() { return mus.titulo.empty() ? L"Spotifast" : mus.titulo; } static std::wstring artistaMus() { return mus.titulo.empty() ? L"Nada sonando" : mus.artista; }
+static bool hayReproductor() { return est.t[T_MUSICA] && (mus.viva || mus.va); }      // mientras haya algo que controlar, o Spotifast abierto en la bandeja
+static std::wstring tituloMus() { return mus.titulo.empty() ? (mus.app.empty() ? L"M\u00fasica" : mus.app) : mus.titulo; } static std::wstring artistaMus() { return mus.titulo.empty() ? L"Nada sonando" : mus.artista; }
 static float enc = 0;      // 0 en pausa, 1 sonando: los efectos se apagan y se encienden suaves
 static int colorVivo(Bitmap* b) {            // el color que mas manda en la caratula, un poco avivado
   Bitmap c(32, 32, PixelFormat32bppARGB); { Graphics g(&c); hq(g); g.DrawImage(b, 0, 0, 32, 32); } float pe[24] = {}, sh[24] = {}, ss[24] = {}, sv[24] = {}; for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++) { Color q; c.GetPixel(x, y, &q); float h, s, v; aHsv(q.GetValue() & 0xFFFFFF, h, s, v); float w = s * s * v * v; int i = std::min(23, (int)(h * 24)); pe[i] += w; sh[i] += h * w; ss[i] += s * w; sv[i] += v * w; }

@@ -13,7 +13,8 @@ El tiempo
   Pasa el ratón por encima. Para cambiar de pueblo, pulsa en su nombre.
 
 La música
-  El reproductor solo funciona con la app Spotifast. Si no la usas, apágalo en Apariencia.
+  Sale lo que suene en Spotify, Spotifast, VLC u otro reproductor. Lo del navegador (YouTube...) no.
+  Si suenan varias a la vez, manda la que empezó la última. Pulsa la carátula para abrir esa app.
 
 Carpetas de Windows del color del dock (opcional)
   1. Clic derecho en "Carpetas a juego - Activar.bat" > Ejecutar como administrador.

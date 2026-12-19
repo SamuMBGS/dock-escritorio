@@ -1,6 +1,6 @@
 # Dock
 
-Un dock para la parte de arriba de la pantalla de Windows: tus juegos con carátula, programas, carpetas, música y el tiempo de tu pueblo, con el color que quieras.
+Un dock para la parte de arriba de la pantalla de Windows: tus juegos con carátula, programas, carpetas, tu música (Spotify y otros reproductores) y el tiempo de tu pueblo, con el color que quieras.
 
 ## Instalarlo
 
@@ -18,7 +18,7 @@ No necesita permisos de administrador. Todo se puede cambiar después con clic d
 
 - Windows 10 u 11 de 64 bits.
 - Internet solo para el tiempo ([Open-Meteo](https://open-meteo.com), gratis y sin cuenta). Se le envían el nombre del pueblo que escribas y unas coordenadas aproximadas (2 decimales, ~1 km).
-- El reproductor de música funciona con la app Spotifast. Viene apagado.
+- El reproductor de música muestra y controla lo que suene en Spotify, Spotifast, VLC u otro reproductor que use los controles multimedia de Windows. Lo que suene en el navegador (YouTube...) no aparece.
 
 ## Para quien toque el código
 
