@@ -1,0 +1,19 @@
+name: Publicar instalador
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  instalador:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Herramientas
+        run: sudo apt-get update && sudo apt-get install -y g++-mingw-w64-x86-64 nsis
+      - name: Compilar
+        run: ./compilar.sh "${GITHUB_REF_NAME#v}"
+      - name: Publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" Instalar-Dock.exe --title "Dock ${GITHUB_REF_NAME#v}" --notes "Descarga **Instalar-Dock.exe** y ábrelo."

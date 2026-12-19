@@ -1,0 +1,30 @@
+﻿DOCK
+
+Clic derecho en el dock:
+  Apariencia ............ colores, tamaño, transparencia, música y tiempo
+  Nueva sección ......... añade otra carpeta al dock
+  Arrancar con Windows .. que se abra al encender el PC
+
+Las carpetas
+  Arrastra encima de un icono los juegos, programas o archivos que quieras guardar ahí.
+  En "Juegos" salen con carátula.
+
+El tiempo
+  Pasa el ratón por encima. Para cambiar de pueblo, pulsa en su nombre.
+
+La música
+  El reproductor solo funciona con la app Spotifast. Si no la usas, apágalo en Apariencia.
+
+Carpetas de Windows del color del dock (opcional)
+  1. Clic derecho en "Carpetas a juego - Activar.bat" > Ejecutar como administrador.
+  2. Cierra el dock y vuelve a abrirlo.
+  3. Enciende "Color de Windows a juego" en Apariencia.
+  Al cambiar de color, el Explorador se reinicia un momento y se cierran las carpetas abiertas.
+  Para quitarlo: "Carpetas a juego - Deshacer.bat", también como administrador.
+
+Actualizar
+  Ejecuta el instalador nuevo: no repite las preguntas y conserva tus ajustes.
+
+Quitarlo
+  Configuración de Windows > Aplicaciones > Dock > Desinstalar.
+  Lo que hayas guardado en sus carpetas no se borra.
