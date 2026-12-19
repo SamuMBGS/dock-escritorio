@@ -2,8 +2,12 @@ name: Publicar instalador
 on:
   push:
     tags: ["v*"]
+  release:
+    types: [published]
 permissions:
   contents: write
+env:
+  TAG: ${{ github.event.release.tag_name || github.ref_name }}
 jobs:
   instalador:
     runs-on: ubuntu-latest
@@ -12,8 +16,10 @@ jobs:
       - name: Herramientas
         run: sudo apt-get update && sudo apt-get install -y g++-mingw-w64-x86-64 nsis
       - name: Compilar
-        run: ./compilar.sh "${GITHUB_REF_NAME#v}"
+        run: ./compilar.sh "${TAG#v}"
       - name: Publicar
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" Instalar-Dock.exe --title "Dock ${GITHUB_REF_NAME#v}" --notes "Descarga **Instalar-Dock.exe** y ábrelo."
+        run: |
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Dock ${TAG#v}" --notes "Descarga **Instalar-Dock.exe** y ábrelo."
+          gh release upload "$TAG" Instalar-Dock.exe --clobber
